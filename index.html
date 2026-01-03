@@ -4,8 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rocky Bhai - The Return</title>
+    
     <script src="https://cdn.tailwindcss.com"></script>
+    
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
@@ -15,17 +18,18 @@
             font-family: 'Montserrat', sans-serif;
             background-color: #050505;
             color: #ffffff;
-            overflow-x: hidden; /* Hide horizontal scroll */
+            overflow-x: hidden;
         }
-        /* Custom Scrollbar */
+        
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #000; }
         ::-webkit-scrollbar-thumb { background: #d97706; border-radius: 4px; }
 
-        h1, h2, .rocky-font {
+        h1, h2, h3, .rocky-font {
             font-family: 'Anton', sans-serif;
             letter-spacing: 2px;
         }
+        
         .gold-text {
             background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
             -webkit-background-clip: text;
@@ -33,16 +37,18 @@
             color: transparent;
             text-shadow: 0px 0px 20px rgba(255, 215, 0, 0.2);
         }
+
         .glass-panel {
             background: rgba(255, 255, 255, 0.03);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: transform 0.3s ease;
+            transition: transform 0.3s ease, border-color 0.3s ease;
         }
         .glass-panel:hover {
             border-color: #d97706;
             transform: translateY(-5px);
         }
+
         .btn-cinematic {
             background: linear-gradient(45deg, #d97706, #fbbf24);
             box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
@@ -53,12 +59,11 @@
             box-shadow: 0 0 40px rgba(245, 158, 11, 0.6);
         }
         
-        /* The Curtain Effect for the Apology */
         #apology-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
             background: #050505;
-            z-index: 50;
+            z-index: 100;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -68,29 +73,44 @@
             transform: translateY(-100%);
         }
         
-        /* Photo Grid Styling */
         .photo-card {
             position: relative;
             overflow: hidden;
             border-radius: 0.5rem;
-            aspect-ratio: 1/1; /* Square photos */
+            aspect-ratio: 1/1;
+            cursor: pointer;
         }
         .photo-card img {
             width: 100%; height: 100%; object-fit: cover;
-            transition: transform 0.5s ease;
+            transition: transform 0.5s ease, filter 0.5s ease;
             filter: grayscale(100%);
         }
         .photo-card:hover img {
             transform: scale(1.1);
             filter: grayscale(0%);
         }
+
+        .perspective-1000 { perspective: 1000px; }
+        @keyframes shine {
+            100% { left: 125%; }
+        }
+        .group-hover\:animate-shine:hover {
+            animation: shine 1s;
+        }
+
+        @keyframes spin-slow { 100% { transform: rotate(360deg); } }
+        .animate-spin-slow { animation: spin-slow 4s linear infinite; }
     </style>
 </head>
 <body>
 
     <div id="apology-overlay">
-        <div class="text-center px-6 max-w-2xl">
-            <p class="text-gray-500 text-sm tracking-[0.3em] uppercase mb-4 animate-pulse">Incoming Transmission...</p>
+        <div class="text-center px-6 max-w-2xl relative">
+            <div class="absolute -top-12 left-1/2 transform -translate-x-1/2">
+                <div class="w-2 h-2 bg-red-500 rounded-full animate-ping"></div>
+            </div>
+
+            <p class="text-gray-500 text-sm tracking-[0.3em] uppercase mb-4">Incoming Transmission...</p>
             
             <h1 class="text-5xl md:text-7xl mb-6 uppercase leading-tight">
                 I broke the <br> <span class="text-red-600">Code.</span>
@@ -98,12 +118,12 @@
             
             <p class="text-gray-300 text-lg md:text-xl leading-relaxed mb-8 font-light">
                 Violence... I avoid it.<br>
-                But <strong>forgetting your birthday?</strong><br>
-                That invites violence. And I can't avoid that.
+                Pan <strong>bhadya sarkha tujha birthday विसरलो.</strong><br>
+                Ha गुन्हा माफ नाहिये. Ata gaali ani maar donhi deserve karto mi.
             </p>
 
             <div class="glass-panel p-6 rounded-xl mb-8 border-l-4 border-yellow-500">
-                <p class="text-xl italic text-white">"Sorry for the delay, Bhai."</p>
+                <p class="text-xl italic text-white">"Maaf kar bhava, मीच chutiya aahe."</p>
             </div>
 
             <button onclick="unlockSite()" class="btn-cinematic text-black font-bold text-lg px-10 py-4 rounded-full uppercase tracking-widest cursor-pointer">
@@ -120,19 +140,19 @@
             <h1 class="rocky-font text-6xl md:text-9xl mb-2 gold-text leading-none" data-aos="zoom-in" data-aos-duration="1000">
                 HAPPY BIRTHDAY
             </h1>
-            <h2 class="text-4xl md:text-6xl text-white uppercase mb-12" data-aos="fade-up">
+            <h2 class="text-3xl md:text-5xl text-white uppercase mb-12" data-aos="fade-up">
                 Bhushan <span class="text-yellow-500">"Rocky"</span> Bhai
             </h2>
 
-            <div class="relative w-64 h-64 mx-auto mb-12 group" data-aos="flip-left">
+            <div class="relative w-80 h-80 mx-auto mb-12 group" data-aos="flip-left">
                 <div class="absolute inset-0 bg-yellow-500 rounded-full blur-xl opacity-50 group-hover:opacity-80 transition-opacity"></div>
-                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Rocky&backgroundColor=b6e3f4" 
+                <img src="static/RockyProfile.jpeg" 
                      alt="Bhushan" 
                      class="relative w-full h-full rounded-full object-cover border-4 border-yellow-500 shadow-2xl z-10">
             </div>
 
-            <div class="scroll-indicator animate-bounce absolute bottom-10">
-                <p class="text-gray-500 text-xs tracking-widest uppercase">Scroll Down</p>
+            <div class="animate-bounce absolute bottom-10">
+                <p class="text-gray-500 text-xs tracking-widest uppercase">Khali Scroll Kar Bhava</p>
                 <p class="text-yellow-500 text-2xl">↓</p>
             </div>
         </section>
@@ -141,77 +161,146 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="glass-panel p-8 rounded-lg text-center" data-aos="fade-up" data-aos-delay="0">
                     <h3 class="text-4xl rocky-font text-yellow-500 mb-2">100%</h3>
-                    <p class="text-sm uppercase tracking-wider text-gray-300">Swag Level</p>
+                    <p class="text-sm uppercase tracking-wider text-gray-300">Swag Level (Janmjaat)</p>
                 </div>
                 <div class="glass-panel p-8 rounded-lg text-center" data-aos="fade-up" data-aos-delay="100">
-                    <h3 class="text-4xl rocky-font text-yellow-500 mb-2">UNKNOWN</h3>
-                    <p class="text-sm uppercase tracking-wider text-gray-300">Body Count</p>
+                    <h3 class="text-4xl rocky-font text-yellow-500 mb-2">INFINITE</h3>
+                    <p class="text-sm uppercase tracking-wider text-gray-300">Legendary Kand Count</p>
                 </div>
                 <div class="glass-panel p-8 rounded-lg text-center" data-aos="fade-up" data-aos-delay="200">
                     <h3 class="text-4xl rocky-font text-yellow-500 mb-2">1</h3>
-                    <p class="text-sm uppercase tracking-wider text-gray-300">Late Wish (My Bad)</p>
+                    <p class="text-sm uppercase tracking-wider text-gray-300">Late Wish (Mi Chutiya)</p>
                 </div>
             </div>
         </section>
 
+        <section class="py-20 px-4">
+            <div class="max-w-md mx-auto perspective-1000" data-aos="zoom-in">
+                <h2 class="text-center text-yellow-500 uppercase tracking-widest mb-8 text-sm">Official Maafi Patra</h2>
+                
+                <div class="relative w-full h-64 bg-gradient-to-br from-yellow-600 via-yellow-300 to-yellow-700 rounded-2xl shadow-2xl transform transition-transform duration-500 hover:scale-105 group overflow-hidden border border-yellow-200">
+                    <div class="absolute top-0 -inset-full h-full w-1/2 z-5 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-40 group-hover:animate-shine"></div>
+
+                    <div class="p-8 flex flex-col h-full justify-between relative z-10">
+                        <div class="flex justify-between items-start">
+                            <span class="text-black font-bold tracking-widest text-xl italic">ROYAL TREAT</span>
+                            <span class="text-black font-bold text-lg">VIP</span>
+                        </div>
+                        <div class="text-black opacity-80 font-mono tracking-widest text-lg">
+                            **** **** **** FOOD
+                        </div>
+                        <div class="flex justify-between items-end text-black">
+                            <div>
+                                <p class="text-xs uppercase tracking-wider opacity-75">Malak</p>
+                                <p class="font-bold uppercase tracking-wide">Rocky Bhai</p>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-wider opacity-75">Expiry</p>
+                                <p class="font-bold">KADHICH NAHI</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+                </div>
+                <p class="text-center text-gray-500 text-xs mt-4">Ek bhayanak party sathi valid. Screenshot ghejo fakt.</p>
+            </div>
+        </section>
+
         <section class="py-20 px-6 max-w-6xl mx-auto">
-            <h2 class="rocky-font text-5xl text-center mb-12 gold-text" data-aos="fade-up">THE ARCHIVES</h2>
+            <h2 class="rocky-font text-5xl text-center mb-12 gold-text" data-aos="fade-up">Kahi changle photo</h2>
             
             <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-8">
                 <div class="photo-card" data-aos="fade-up">
-                    <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=500&auto=format&fit=crop&q=60" alt="Memory 1">
+                    <img src="static/rocky1.jpeg" alt="Memory">
                 </div>
                 <div class="photo-card" data-aos="fade-up" data-aos-delay="100">
-                    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=500&auto=format&fit=crop&q=60" alt="Memory 2">
+                    <img src="static/rocky2.jpeg" alt="Memory">
                 </div>
                 <div class="photo-card" data-aos="fade-up" data-aos-delay="200">
-                    <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=500&auto=format&fit=crop&q=60" alt="Memory 3">
+                    <img src="static/rocky3.jpeg" alt="Memory">
                 </div>
                 <div class="photo-card" data-aos="fade-up">
-                    <img src="https://images.unsplash.com/photo-1523307730650-5945347f39b5?w=500&auto=format&fit=crop&q=60" alt="Memory 4">
+                    <img src="static/rocky4.jpeg" alt="Memory">
                 </div>
                 <div class="photo-card" data-aos="fade-up" data-aos-delay="100">
-                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500&auto=format&fit=crop&q=60" alt="Memory 5">
+                    <img src="static/rocky5.jpeg" alt="Memory">
                 </div>
                 <div class="photo-card" data-aos="fade-up" data-aos-delay="200">
-                    <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=500&auto=format&fit=crop&q=60" alt="Memory 6">
+                    <img src="static/rocky6.jpeg" alt="Memory">
                 </div>
             </div>
         </section>
 
         <section class="py-20 px-6 max-w-3xl mx-auto text-center">
             <div class="glass-panel p-10 md:p-14 rounded-2xl relative" data-aos="zoom-in-up">
-                <span class="absolute top-4 left-6 text-6xl text-yellow-500 opacity-20 font-serif">“</span>
+                <span class="absolute top-4 left-6 text-6xl text-yellow-500 opacity-20 font-serif">"</span>
                 
                 <h3 class="text-2xl font-bold mb-6 text-yellow-500 uppercase tracking-widest">To The Man, The Myth</h3>
                 <p class="text-lg md:text-xl text-gray-300 leading-relaxed font-light">
-                    Bro, sorry I'm late. You know legends arrive late, but I took it too literally. 
-                    Hope you had a blast on your day. You aren't just a friend, you're the 
-                    CEO of our gang. <br><br>
-                    Keep conquering. The world is yours.
+                    Bhau, late jhalo re… maafi. 
+                    Legends late yetat mhanje mala itka seriously gheyla navhta. 
+                    Tujha birthday विसरणं = mi ek number cha bhadva aahe.
+                    Tujha divas mast gela asel ashi aasha aahe.
+                    Tu fakt dost nahi aahes — tu aplya gang cha CEO aahe.<br>
+                    Jinkat raha. Duniya tujhyach navavar aahe.
                 </p>
 
-                <span class="absolute bottom-[-20px] right-6 text-6xl text-yellow-500 opacity-20 font-serif">”</span>
+                <span class="absolute bottom-[-20px] right-6 text-6xl text-yellow-500 opacity-20 font-serif">"</span>
+            </div>
+        </section>
+
+        <section class="py-10 text-center" data-aos="fade-in">
+            <p class="text-gray-400 uppercase tracking-[0.2em] text-xs mb-6">Target Locked: Pudcha Birthday (Ya Veles Nahi Visarnar)</p>
+            
+            <div class="flex justify-center gap-4 md:gap-8 text-yellow-500 rocky-font" id="countdown">
+                <div class="flex flex-col">
+                    <span class="text-4xl md:text-6xl" id="days">00</span>
+                    <span class="text-xs text-gray-400 font-sans tracking-widest">DIVAS</span>
+                </div>
+                <div class="text-4xl md:text-6xl">:</div>
+                <div class="flex flex-col">
+                    <span class="text-4xl md:text-6xl" id="hours">00</span>
+                    <span class="text-xs text-gray-400 font-sans tracking-widest">TAAS</span>
+                </div>
+                <div class="text-4xl md:text-6xl">:</div>
+                <div class="flex flex-col">
+                    <span class="text-4xl md:text-6xl" id="minutes">00</span>
+                    <span class="text-xs text-gray-400 font-sans tracking-widest">MINAT</span>
+                </div>
+                <div class="text-4xl md:text-6xl">:</div>
+                <div class="flex flex-col">
+                    <span class="text-4xl md:text-6xl" id="seconds">00</span>
+                    <span class="text-xs text-gray-400 font-sans tracking-widest">SECONDS</span>
+                </div>
             </div>
         </section>
 
         <footer class="py-20 text-center pb-32">
-            <h2 class="text-3xl mb-8 uppercase">Ready for the Settlement?</h2>
+            <h2 class="text-3xl mb-8 uppercase">Ata Settlement Karayla Ready Aahes Ka?</h2>
             
-            <a href="https://wa.me/91XXXXXXXXXX?text=Apology%20Accepted.%20Where%20is%20my%20party%3F" 
+            <a href="https://wa.me/919049865451?text=जा%20माफ़%20केला%20भडव्या%20तुझा,%20आता%20treat%20दे!" 
                target="_blank"
-               class="inline-block btn-cinematic text-black font-bold text-lg px-10 py-4 rounded-full uppercase tracking-widest hover:text-black no-underline">
-                Claim Treat on WhatsApp 💬
+               class="inline-block btn-cinematic text-black font-bold text-lg px-10 py-4 rounded-full uppercase tracking-widest hover:text-black no-underline transform hover:-translate-y-1">
+                WHATSAPP WAR MSG TAAK 💬
             </a>
             
-            <p class="mt-8 text-gray-600 text-xs tracking-widest">Designed by The One Who Forgot</p>
+            <p class="mt-8 text-gray-600 text-xs tracking-widest">Designed by The Chutiya Who Forgot</p>
         </footer>
     </main>
+
+    <div class="fixed bottom-6 right-6 z-50">
+        <button id="music-btn" onclick="toggleMusic()" class="bg-yellow-500 w-14 h-14 rounded-full flex items-center justify-center shadow-lg border-2 border-white animate-spin-slow cursor-pointer hover:scale-110 transition-transform">
+            🎵
+        </button>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
 
     <div class="fixed inset-0 bg-gradient-to-b from-transparent via-black/80 to-black pointer-events-none -z-10"></div>
 
     <script>
-        // Initialize Animate On Scroll Library
         AOS.init({
             duration: 800,
             once: true,
@@ -222,18 +311,35 @@
             const overlay = document.getElementById('apology-overlay');
             const main = document.getElementById('main-content');
             
-            // Slide up the apology screen
+            toggleMusic(true);
+
             overlay.classList.add('slide-up');
             
-            // Reveal main content
             setTimeout(() => {
                 main.classList.remove('opacity-0');
-                fireConfetti(); // Blast confetti
+                fireConfetti();
                 
-                // Continuous celebrations
-                setTimeout(fireConfetti, 500);
-                setTimeout(fireConfetti, 1000);
+                setTimeout(fireConfetti, 400);
+                setTimeout(fireConfetti, 800);
             }, 500);
+        }
+
+        const music = document.getElementById('bg-music');
+        const btn = document.getElementById('music-btn');
+        let isPlaying = false;
+
+        function toggleMusic(forcePlay = false) {
+            if (forcePlay || !isPlaying) {
+                music.play().catch(e => console.log("Audio play failed (user interaction needed first)"));
+                isPlaying = true;
+                btn.innerHTML = "🔊";
+                btn.style.animationPlayState = 'running';
+            } else {
+                music.pause();
+                isPlaying = false;
+                btn.innerHTML = "🔇";
+                btn.style.animationPlayState = 'paused';
+            }
         }
 
         function fireConfetti() {
@@ -241,23 +347,35 @@
             var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
             var randomInRange = (min, max) => Math.random() * (max - min) + min;
 
-            // Cannon left
             confetti({
-                origin: { x: 0.1, y: 0.6 },
-                colors: ['#f59e0b', '#ffffff'],
-                spread: 60,
-                angle: 60,
-                particleCount: 50
+                origin: { x: 0.1, y: 0.6 }, colors: ['#f59e0b', '#ffffff'], spread: 60, angle: 60, particleCount: 50
             });
-            // Cannon right
             confetti({
-                origin: { x: 0.9, y: 0.6 },
-                colors: ['#f59e0b', '#ffffff'],
-                spread: 60,
-                angle: 120,
-                particleCount: 50
+                origin: { x: 0.9, y: 0.6 }, colors: ['#f59e0b', '#ffffff'], spread: 60, angle: 120, particleCount: 50
             });
         }
+
+        const nextBirthday = new Date("2027-01-01").getTime(); 
+
+        setInterval(() => {
+            const now = new Date().getTime();
+            const distance = nextBirthday - now;
+
+            if (distance < 0) {
+                document.getElementById("countdown").innerHTML = "HAPPY BIRTHDAY!";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = hours;
+            document.getElementById("minutes").innerText = minutes;
+            document.getElementById("seconds").innerText = seconds;
+        }, 1000);
     </script>
 </body>
 </html>
